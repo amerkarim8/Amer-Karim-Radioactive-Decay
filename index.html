@@ -12,6 +12,7 @@ header h1{margin:0;font-size:1.25rem}
 header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
 main{max-width:920px;margin:0 auto;padding:18px}
 section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+section.lead{border-color:var(--accent)}
 h2{margin:0 0 10px;font-size:1.05rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
@@ -22,53 +23,17 @@ table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
 th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
 td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
 .err{color:var(--warn);font-weight:600}
+.note{background:#f0f7fb;border-radius:8px;padding:8px 10px;margin-top:10px;font-size:.9rem}
 footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+footer a{color:var(--accent)}
 </style>
 <header>
   <h1>Amer Karim — Radioactive Decay</h1>
-  <p>التحلل الإشعاعي: الكمية الباقية، عمر النصف، النشاط، والتأريخ</p>
+  <p>التأريخ بالنشاط، والنشاط بعد زمن، وجدول أنصاف الأعمار</p>
 </header>
 <main>
-<section>
-  <h2>1) الكمية الباقية بعد زمن</h2>
-  <div class="grid">
-    <div><label for="n0">الكمية الابتدائية (g)</label><input id="n0" value="80"></div>
-    <div><label for="th">عمر النصف (يوم)</label><input id="th" value="5"></div>
-    <div><label for="tt">الزمن (يوم)</label><input id="tt" value="15"></div>
-    <div><label for="cnt">عدد الأعمار في الجدول</label><input id="cnt" value="4"></div>
-  </div>
-  <p class="hint">N = N₀ (½)^(t ÷ t½)، وعدد أنصاف الأعمار = t ÷ t½.</p>
-  <p style="margin-top:12px"><button onclick="runLeft()">احسب</button></p>
-  <div id="lout"></div>
-</section>
-
-<section>
-  <h2>2) عمر النصف من قياس</h2>
-  <div class="grid">
-    <div><label for="i0">الكمية الابتدائية</label><input id="i0" value="80"></div>
-    <div><label for="i1">الكمية الباقية</label><input id="i1" value="10"></div>
-    <div><label for="it">الزمن المنقضي (يوم)</label><input id="it" value="15"></div>
-  </div>
-  <p class="hint">t½ = t × ln2 ÷ ln(N₀ ÷ N).</p>
-  <p style="margin-top:12px"><button onclick="runHalf()">احسب</button></p>
-  <div id="hout"></div>
-</section>
-
-<section>
-  <h2>3) النشاط بعد زمن</h2>
-  <div class="grid">
-    <div><label for="a0">النشاط الابتدائي (Bq)</label><input id="a0" value="400"></div>
-    <div><label for="ah">عمر النصف (يوم)</label><input id="ah" value="8"></div>
-    <div><label for="at">الزمن (يوم)</label><input id="at" value="24"></div>
-    <div><label for="tgt">كمية مطلوبة (g)</label><input id="tgt" value="10"></div>
-  </div>
-  <p class="hint">النشاط بيقل بنفس نسبة الكمية، والزمن للوصول لكمية معينة من نفس القانون.</p>
-  <p style="margin-top:12px"><button onclick="runActivity()">احسب</button></p>
-  <div id="aout"></div>
-</section>
-
-<section>
-  <h2>4) التأريخ وثابت التحلل</h2>
+<section class="lead">
+  <h2>1) تأريخ عينة من النسبة الباقية</h2>
   <div class="grid">
     <div><label for="fr">النسبة الباقية</label><input id="fr" value="0.25"></div>
     <div><label for="dh">عمر النصف (سنة)</label><input id="dh" value="5730"></div>
@@ -76,6 +41,43 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
   <p class="hint">العمر = t½ × ln(1 ÷ النسبة) ÷ ln2، وثابت التحلل λ = ln2 ÷ t½.</p>
   <p style="margin-top:12px"><button onclick="runAge()">احسب</button></p>
   <div id="dout"></div>
+</section>
+
+<section class="lead">
+  <h2>2) النشاط بعد زمن</h2>
+  <div class="grid">
+    <div><label for="a0">النشاط الابتدائي (Bq)</label><input id="a0" value="400"></div>
+    <div><label for="ah">عمر النصف (يوم)</label><input id="ah" value="8"></div>
+    <div><label for="at">الزمن (يوم)</label><input id="at" value="24"></div>
+  </div>
+  <p class="hint">النشاط بيقل بنفس نسبة الكمية: A = A₀ (½)^(t ÷ t½).</p>
+  <p style="margin-top:12px"><button onclick="runActivity()">احسب</button></p>
+  <div id="aout"></div>
+</section>
+
+<section class="lead">
+  <h2>3) جدول أنصاف الأعمار</h2>
+  <div class="grid">
+    <div><label for="n0">الكمية الابتدائية (g)</label><input id="n0" value="80"></div>
+    <div><label for="th">عمر النصف (يوم)</label><input id="th" value="5"></div>
+    <div><label for="cnt">عدد الأعمار في الجدول</label><input id="cnt" value="4"></div>
+  </div>
+  <p class="hint">الجدول بيرسم كل عمر نصف لوحده، وده اللي بتحتاجه في رسم المنحنى.</p>
+  <p style="margin-top:12px"><button onclick="runTable()">احسب</button></p>
+  <div id="tout"></div>
+</section>
+
+<section>
+  <h2>4) ملخص سريع: الكمية الباقية وعمر النصف</h2>
+  <div class="grid">
+    <div><label for="i0">الكمية الابتدائية</label><input id="i0" value="80"></div>
+    <div><label for="i1">الكمية الباقية</label><input id="i1" value="10"></div>
+    <div><label for="it">الزمن المنقضي (يوم)</label><input id="it" value="15"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runRecap()">احسب</button></p>
+  <div id="rout"></div>
+  <div class="note">قانون التحلل نفسه وأمثلة تانية على الطول الموجي والطاقة موجودين على
+    <a href="https://amerkarimhamdy.github.io/Amer-Karim-Modern-Physics/">Amer-Karim-Modern-Physics</a>.</div>
 </section>
 <footer>Amer Karim · التحلل الإشعاعي · خلي الوحدات متسقة: الكمية والزمن بنفس الوحدة</footer>
 </main>
@@ -87,41 +89,46 @@ function fail(id, e) { document.getElementById(id).innerHTML = '<p class="err">'
 function num(x, d) { return Number(x).toLocaleString('en-US', { maximumFractionDigits: d === undefined ? 4 : d }); }
 function v(id) { return document.getElementById(id).value; }
 
-function runLeft() {
+function runAge() {
   try {
-    var rows = [
-      row('الكمية الباقية', num(RadioactiveDecay.remaining(v('n0'), v('th'), v('tt')))),
-      row('عدد أنصاف الأعمار اللي عدت', num(RadioactiveDecay.halfLivesElapsed(v('th'), v('tt'))))
-    ];
-    show('lout', rows);
-    var list = RadioactiveDecay.afterEachHalfLife(v('n0'), v('th'), v('cnt'));
-    var cells = list.map(function (x, i) { return '<tr><td>بعد ' + i + ' عمر نصف</td><td class="num">' + num(x) + '</td></tr>'; }).join('');
-    document.getElementById('lout').innerHTML += '<table>' + cells + '</table>';
-  } catch (e) { fail('lout', e); }
-}
-
-function runHalf() {
-  try {
-    show('hout', [row('عمر النصف', num(RadioactiveDecay.halfLifeFrom(v('i0'), v('i1'), v('it'))))]);
-  } catch (e) { fail('hout', e); }
+    var age = RadioactiveDecay.ageFromRatio(v('fr'), v('dh'));
+    show('dout', [
+      row('العمر', num(age)),
+      row('عدد أنصاف الأعمار', num(age / Number(v('dh')), 3)),
+      row('ثابت التحلل λ', num(RadioactiveDecay.decayConstant(v('dh')), 8))
+    ]);
+  } catch (e) { fail('dout', e); }
 }
 
 function runActivity() {
   try {
-    var rows = [row('النشاط بعد الزمن (Bq)', num(RadioactiveDecay.activityAfter(v('a0'), v('ah'), v('at'))))];
-    try { rows.push(row('الزمن للوصول للكمية المطلوبة', num(RadioactiveDecay.timeToReach(v('n0'), v('tgt'), v('ah'))))); }
-    catch (e) { rows.push(row('الزمن للوصول للكمية المطلوبة', e.message)); }
-    show('aout', rows);
+    var a = RadioactiveDecay.activityAfter(v('a0'), v('ah'), v('at'));
+    show('aout', [
+      row('النشاط بعد الزمن (Bq)', num(a)),
+      row('نسبة النشاط الأصلي (%)', num(a / Number(v('a0')) * 100, 2)),
+      row('عدد أنصاف الأعمار', num(RadioactiveDecay.halfLivesElapsed(v('ah'), v('at')), 3))
+    ]);
   } catch (e) { fail('aout', e); }
 }
 
-function runAge() {
+function runTable() {
   try {
-    show('dout', [
-      row('العمر', num(RadioactiveDecay.ageFromRatio(v('fr'), v('dh')))),
-      row('ثابت التحلل λ (لكل سنة)', num(RadioactiveDecay.decayConstant(v('dh')), 8))
+    var list = RadioactiveDecay.afterEachHalfLife(v('n0'), v('th'), v('cnt'));
+    var rows = list.map(function (x, i) {
+      return '<tr><td>' + i + '</td><td class="num">' + num(i * Number(v('th'))) + '</td><td class="num">' + num(x) + '</td></tr>';
+    }).join('');
+    document.getElementById('tout').innerHTML = '<table><tr><th>عدد أنصاف الأعمار</th><th>الزمن (يوم)</th><th>الكمية (g)</th></tr>' + rows + '</table>';
+  } catch (e) { fail('tout', e); }
+}
+
+function runRecap() {
+  try {
+    show('rout', [
+      row('الكمية الباقية', num(RadioactiveDecay.remaining(v('i0'), v('th'), v('it')))),
+      row('عمر النصف من القياس', num(RadioactiveDecay.halfLifeFrom(v('i0'), v('i1'), v('it')))),
+      row('الزمن للوصول للكمية الباقية', num(RadioactiveDecay.timeToReach(v('i0'), v('i1'), v('th'))))
     ]);
-  } catch (e) { fail('dout', e); }
+  } catch (e) { fail('rout', e); }
 }
 </script>
 </html>
