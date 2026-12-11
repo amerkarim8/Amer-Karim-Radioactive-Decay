@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-radioactive-decay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Radioactive decay: what is left after a time, the half-life from a measurement, activity, dating and the decay constant, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
